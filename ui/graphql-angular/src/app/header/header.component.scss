@@ -1,0 +1,37 @@
+$header-bg: #333;
+$header-text: #fff;
+$header-padding: 0.75rem 1rem;
+
+.header {
+  background-color: $header-bg;
+  color: $header-text;
+  padding: $header-padding;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+      a {
+        color: $header-text;
+        font-weight: bold;
+        font-size: 1.2rem;
+        text-decoration: none;
+      }
+    }
+
+    .nav-links {
+      a {
+        color: $header-text;
+        margin-left: 1rem;
+        text-decoration: none;
+
+        &:hover,
+        &.active-link {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

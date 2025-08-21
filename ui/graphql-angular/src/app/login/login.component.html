@@ -1,0 +1,52 @@
+
+<div class="border container-fluid d-flex flex-column  align-items-center bg-white py-5"
+     style="width: 65%;marginTop: -8%">
+
+  <div class="col-md-5">
+    <b><p class="text-muted mb-4">Please sign in to your account</p></b>
+
+    <form (ngSubmit)="login()" novalidate>
+      <div class="mb-4">
+        <label for="userName" class="form-label small text-muted">Username</label>
+        <input
+          type="text"
+          id="userName"
+          name="userName"
+          [(ngModel)]="userName"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label small text-muted">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <div class="form-check mb-4">
+        <input type="checkbox" class="form-check-input" id="rememberMe" />
+        <label class="form-check-label small text-muted" for="rememberMe">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 rounded-pill py-2" [disabled]="loading">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <div *ngIf="error" class="text-danger text-center mt-3">
+        {{ error }}
+      </div>
+    </form>
+  </div>
+
+</div>
+
